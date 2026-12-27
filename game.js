@@ -20,6 +20,7 @@
   const scoreboardRowsEl = document.getElementById("scoreboard-rows");
   const pinDiagramEl = document.getElementById("pin-diagram");
   const turnBadgeEl = document.getElementById("turn-badge");
+  const liveScoreBadgeEl = document.getElementById("live-score-badge");
   const highScoreBadgeEl = document.getElementById("high-score-badge");
   const teleSpeedEl = document.getElementById("tele-speed");
   const teleHookEl = document.getElementById("tele-hook");
@@ -242,6 +243,11 @@
     if (!player) return;
 
     const { cumulative, totalScore } = Scoring.computeFrameScores(player);
+    const pinfallScore = player.frames.reduce(
+      (score, frame) => score + frame.rolls.reduce((frameScore, pins) => frameScore + pins, 0),
+      0
+    );
+    liveScoreBadgeEl.textContent = `Score: ${pinfallScore}`;
     const row = document.createElement("div");
     const isActive = state.phase !== "GAME_OVER";
     row.className = `score-row${isActive ? " active-player" : ""}`;
